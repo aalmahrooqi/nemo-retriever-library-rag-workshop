@@ -1,0 +1,4 @@
+.venv/
+lab/lancedb/
+lab/app.log
+__pycache__/
