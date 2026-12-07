@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 150" width="760" height="150">
+  <defs>
+    <marker id="nim-startup-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+
+  <!-- The four stages, left to right. -->
+  <rect class="d-box" x="10" y="10" width="155" height="70" rx="8"/>
+  <text class="d-title" x="87.5" y="40" text-anchor="middle">Download weights</text>
+  <text class="d-sub" x="87.5" y="60" text-anchor="middle">21 GB, first start only</text>
+  <path class="d-line" d="M165 45 H203" marker-end="url(#nim-startup-arrow)"/>
+
+  <rect class="d-box" x="205" y="10" width="155" height="70" rx="8"/>
+  <text class="d-title" x="282.5" y="40" text-anchor="middle">Load weights</text>
+  <text class="d-sub" x="282.5" y="60" text-anchor="middle">into GPU memory</text>
+  <path class="d-line" d="M360 45 H398" marker-end="url(#nim-startup-arrow)"/>
+
+  <rect class="d-box" x="400" y="10" width="155" height="70" rx="8"/>
+  <text class="d-title" x="477.5" y="50" text-anchor="middle">Warm up</text>
+  <path class="d-line" d="M555 45 H593" marker-end="url(#nim-startup-arrow)"/>
+
+  <rect class="d-box-accent" x="595" y="10" width="155" height="70" rx="8"/>
+  <text class="d-title" x="672.5" y="40" text-anchor="middle">Ready</text>
+  <text class="d-sub" x="672.5" y="60" text-anchor="middle">waiting for requests</text>
+
+  <!-- How long it takes: a first start runs all three stages, later starts skip the download. -->
+  <path class="d-line" d="M10 100 V112 M10 106 H200 M365 106 H555 M555 100 V112"/>
+  <text class="d-sub" x="282.5" y="110" text-anchor="middle">First start: 3 to 4 minutes</text>
+
+  <path class="d-line" d="M205 126 V138 M205 132 H287 M473 132 H555 M555 126 V138"/>
+  <text class="d-sub" x="380" y="136" text-anchor="middle">Later starts: 2 to 4 minutes</text>
+</svg>

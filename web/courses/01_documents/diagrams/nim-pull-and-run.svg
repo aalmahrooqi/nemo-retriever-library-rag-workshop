@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" width="760" height="260">
+  <defs>
+    <marker id="nim-pull-and-run-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="nim-pull-and-run-arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head-accent" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+
+  <!-- Where things run. Drawn first, so the arrow that enters the zone is painted over its edge. -->
+  <rect class="d-zone" x="270" y="10" width="480" height="240" rx="10"/>
+  <text class="d-zone-label" x="296" y="34">THIS MACHINE</text>
+
+  <!-- Outside this machine: the registry the image comes from. -->
+  <rect class="d-box-plain" x="10" y="52" width="150" height="70" rx="8"/>
+  <text class="d-title" x="85" y="82" text-anchor="middle">NVIDIA's registry</text>
+  <text class="d-mono" x="85" y="102" text-anchor="middle">nvcr.io</text>
+
+  <!-- Step 1: log in, then pull the image across to this machine's disk. -->
+  <text class="d-mono" x="215" y="62" text-anchor="middle">docker login</text>
+  <text class="d-mono" x="215" y="78" text-anchor="middle">docker pull</text>
+  <path class="d-line-accent" d="M160 87 H294" marker-end="url(#nim-pull-and-run-arrow-accent)"/>
+
+  <rect class="d-box" x="296" y="52" width="150" height="70" rx="8"/>
+  <text class="d-title" x="371" y="82" text-anchor="middle">Image on disk</text>
+  <text class="d-sub" x="371" y="102" text-anchor="middle">28 GB</text>
+
+  <!-- Step 2: start the image as a container on the GPU. -->
+  <text class="d-mono" x="514" y="78" text-anchor="middle">docker run</text>
+  <path class="d-line-accent" d="M446 87 H580" marker-end="url(#nim-pull-and-run-arrow-accent)"/>
+
+  <rect class="d-box-accent" x="582" y="52" width="150" height="70" rx="8"/>
+  <text class="d-title" x="657" y="82" text-anchor="middle">NIM container</text>
+  <text class="d-sub" x="657" y="102" text-anchor="middle">the LLM, on the GPU</text>
+
+  <!-- Step 3: your cells call the container. -->
+  <rect class="d-box" x="296" y="162" width="150" height="70" rx="8"/>
+  <text class="d-title" x="371" y="192" text-anchor="middle">Your cells</text>
+  <text class="d-sub" x="371" y="212" text-anchor="middle">the OpenAI client</text>
+
+  <text class="d-mono" x="552" y="188" text-anchor="middle">localhost:8000</text>
+  <path class="d-line" d="M446 197 H657 V124" marker-end="url(#nim-pull-and-run-arrow)"/>
+</svg>

@@ -1,0 +1,5 @@
+title: "A Local NIM and NeMo Retriever Library"
+summary: "Host a language model on your own GPU, watch it guess at questions about documents it has never seen, then fix that by letting it read them."
+# "Host the Model Yourself" runs its commands in the terminal at the bottom of the page.
+# Every other step is a cell.
+shell: true

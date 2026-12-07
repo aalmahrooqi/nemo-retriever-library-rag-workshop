@@ -1,0 +1,18 @@
+# Python 3.12 only: nemo-retriever does not install on 3.11 or 3.13.
+
+# The lab's own code. These are the versions the lab was tested with.
+nemo-retriever==26.8.2
+lancedb==0.42.1
+openai==3.65.0
+requests==2.34.2
+gradio==6.33.0
+
+# The lab site (web/): server, in-page terminal, Markdown lessons
+tornado>=6.5
+terminado>=0.18
+mistune>=3.1
+pyyaml>=6.0
+
+# The site draws document pages with these; nemo-retriever installs the same packages.
+pypdfium2
+pillow

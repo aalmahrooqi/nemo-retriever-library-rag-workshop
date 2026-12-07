@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 370" width="760" height="370">
+  <defs>
+    <marker id="web-app-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+
+  <!-- Zones: the hosted service above, the GPU instance below. Same left and right edges. -->
+  <rect class="d-zone" x="138" y="10" width="612" height="94" rx="10"/>
+  <text class="d-zone-label" x="162" y="34">BUILD.NVIDIA.COM</text>
+  <rect class="d-zone" x="138" y="114" width="612" height="246" rx="10"/>
+  <text class="d-zone-label" x="162" y="138">THIS MACHINE</text>
+
+  <!-- Hosted: the embedding model (search column) and the same LLM (answer column). -->
+  <rect class="d-box" x="312" y="22" width="180" height="60" rx="8"/>
+  <text class="d-title" x="402" y="47" text-anchor="middle">Embedding model</text>
+  <text class="d-mono" x="402" y="67" text-anchor="middle">nemotron-3.5-embed-1b</text>
+  <rect class="d-box" x="540" y="22" width="180" height="60" rx="8"/>
+  <text class="d-title" x="630" y="47" text-anchor="middle">The same LLM, hosted</text>
+  <text class="d-sub" x="630" y="67" text-anchor="middle">Nemotron 3.5 Lightning</text>
+
+  <!-- The browser, outside both zones. -->
+  <rect class="d-box-plain" x="10" y="156" width="112" height="60" rx="8"/>
+  <text class="d-title" x="66" y="181" text-anchor="middle">Your browser</text>
+  <text class="d-sub" x="66" y="201" text-anchor="middle">the app's page</text>
+  <path class="d-line" d="M122 186 H160" marker-end="url(#web-app-arrow)"/>
+
+  <!-- The web app: the one green piece. Its two steps sit inside it. -->
+  <rect class="d-box-accent" x="162" y="148" width="572" height="76" rx="8"/>
+  <text class="d-title" x="178" y="181">The web app</text>
+  <rect class="d-chip" x="178" y="189" width="54" height="18" rx="4"/>
+  <text class="d-mono" x="205" y="202" text-anchor="middle">app.py</text>
+  <text class="d-sub" x="240" y="202">port 7860</text>
+
+  <rect class="d-box-plain" x="312" y="160" width="180" height="52" rx="8"/>
+  <text class="d-title" x="402" y="181" text-anchor="middle">Search</text>
+  <text class="d-sub" x="402" y="202" text-anchor="middle">the 4 closest chunks</text>
+  <rect class="d-box-plain" x="540" y="160" width="180" height="52" rx="8"/>
+  <text class="d-title" x="630" y="181" text-anchor="middle">Answer</text>
+  <text class="d-sub" x="630" y="202" text-anchor="middle">from those chunks</text>
+  <path class="d-line" d="M492 186 H538" marker-end="url(#web-app-arrow)"/>
+
+  <!-- What each step calls: up to the hosted models, down to what runs here. -->
+  <path class="d-line" d="M402 160 V84" marker-end="url(#web-app-arrow)"/>
+  <text class="d-sub" x="414" y="138">the question</text>
+  <path class="d-line d-dash" d="M630 160 V84" marker-end="url(#web-app-arrow)"/>
+  <text class="d-sub" x="642" y="138">or</text>
+  <path class="d-line" d="M402 212 V282" marker-end="url(#web-app-arrow)"/>
+  <text class="d-sub" x="414" y="258">its vector</text>
+  <path class="d-line" d="M630 212 V282" marker-end="url(#web-app-arrow)"/>
+  <text class="d-sub" x="642" y="258">the prompt</text>
+
+  <!-- On this machine: the store and the NIM container. -->
+  <rect class="d-box" x="312" y="284" width="180" height="60" rx="8"/>
+  <text class="d-title" x="402" y="309" text-anchor="middle">Vector store</text>
+  <text class="d-sub" x="402" y="329" text-anchor="middle">LanceDB</text>
+  <rect class="d-box" x="540" y="284" width="180" height="60" rx="8"/>
+  <text class="d-title" x="630" y="309" text-anchor="middle">NIM container</text>
+  <text class="d-sub" x="630" y="329" text-anchor="middle">the LLM, on the GPU</text>
+</svg>

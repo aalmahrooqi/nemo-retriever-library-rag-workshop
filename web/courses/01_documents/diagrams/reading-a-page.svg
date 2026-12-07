@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 308" width="760" height="308">
+  <defs>
+    <marker id="reading-a-page-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+
+  <!-- The three hosted models, in the order the lesson names them -->
+  <rect class="d-zone" x="10" y="10" width="740" height="122" rx="10"/>
+  <text class="d-zone-label" x="26" y="34">BUILD.NVIDIA.COM</text>
+
+  <rect class="d-box" x="26" y="48" width="228" height="68" rx="8"/>
+  <text class="d-mono" x="140" y="77" text-anchor="middle">nemotron-page-elements-v3</text>
+  <text class="d-sub" x="140" y="98" text-anchor="middle">finds tables, charts and titles</text>
+
+  <rect class="d-box" x="266" y="48" width="228" height="68" rx="8"/>
+  <text class="d-mono" x="380" y="77" text-anchor="middle">nemotron-table-structure-v1</text>
+  <text class="d-sub" x="380" y="98" text-anchor="middle">works out rows and columns</text>
+
+  <rect class="d-box" x="506" y="48" width="228" height="68" rx="8"/>
+  <text class="d-mono" x="620" y="77" text-anchor="middle">nemotron-ocr-v2</text>
+  <text class="d-sub" x="620" y="98" text-anchor="middle">reads the characters</text>
+
+  <!-- NRL calls each model -->
+  <path class="d-line" d="M380 206 V118" marker-end="url(#reading-a-page-arrow)"/>
+  <path class="d-line" d="M380 149 H140 V118" marker-end="url(#reading-a-page-arrow)"/>
+  <path class="d-line" d="M380 149 H620 V118" marker-end="url(#reading-a-page-arrow)"/>
+
+  <!-- This machine: a page goes in, a row comes out -->
+  <rect class="d-zone" x="10" y="166" width="740" height="132" rx="10"/>
+  <text class="d-zone-label" x="26" y="190">THIS MACHINE</text>
+  <text class="d-sub" x="392" y="190">calls for each page, with your key</text>
+
+  <rect class="d-box" x="26" y="206" width="194" height="76" rx="8"/>
+  <rect class="d-box-plain" x="49" y="218" width="40" height="52" rx="3"/>
+  <rect class="d-fill-mid" x="55" y="225" width="20" height="3"/>
+  <rect class="d-fill-mid" x="55" y="232" width="28" height="2"/>
+  <rect class="d-fill-mid" x="55" y="237" width="28" height="2"/>
+  <rect class="d-fill-dim" x="55" y="244" width="28" height="6"/>
+  <rect class="d-line" x="55" y="244" width="28" height="18"/>
+  <path class="d-line" d="M55 250 H83 M55 256 H83 M64.3 244 V262 M73.7 244 V262"/>
+  <text class="d-title" x="103" y="249">One PDF page</text>
+
+  <path class="d-line" d="M220 244 H264" marker-end="url(#reading-a-page-arrow)"/>
+
+  <rect class="d-box-accent" x="266" y="206" width="228" height="76" rx="8"/>
+  <text class="d-title" x="380" y="239" text-anchor="middle">NeMo Retriever Library</text>
+  <text class="d-sub" x="380" y="259" text-anchor="middle">runs in your Python session</text>
+
+  <path class="d-line" d="M494 244 H538" marker-end="url(#reading-a-page-arrow)"/>
+
+  <rect class="d-box" x="540" y="206" width="194" height="76" rx="8"/>
+  <text class="d-title" x="637" y="233" text-anchor="middle">One row per page</text>
+  <rect class="d-fill-mid" x="566" y="248" width="22" height="3"/>
+  <rect class="d-fill-mid" x="566" y="254" width="22" height="3"/>
+  <rect class="d-fill-mid" x="566" y="260" width="14" height="3"/>
+  <text class="d-sub" x="596" y="260">text</text>
+  <rect class="d-fill-dim" x="640" y="245" width="22" height="7"/>
+  <rect class="d-line" x="640" y="245" width="22" height="21"/>
+  <path class="d-line" d="M640 252 H662 M640 259 H662 M651 245 V266"/>
+  <text class="d-sub" x="670" y="260">tables</text>
+</svg>

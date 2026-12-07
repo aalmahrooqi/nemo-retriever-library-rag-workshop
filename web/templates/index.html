@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Talk to Your Documents</title>
+  <link rel="icon" type="image/png" href="{{ static_url('favicon.png') }}">
+  <script src="{{ static_url('theme.js') }}"></script>
+  <link rel="stylesheet" href="{{ static_url('style.css') }}">
+</head>
+<body class="home">
+  <header class="topbar">
+    <a class="brand" href="/"><img class="brand-logo logo-light" src="{{ static_url('nvidia-logo.png') }}" alt="NVIDIA" width="99" height="34"><img class="brand-logo logo-dark" src="{{ static_url('nvidia-logo-dark.png') }}" alt="NVIDIA" width="99" height="34"><span>Talk to Your Documents</span></a>
+    <nav class="steps" aria-label="Display">
+      <button type="button" id="theme-toggle" class="btn">🌙 Dark mode</button>
+    </nav>
+  </header>
+
+  <main class="catalog">
+    <div class="hero">
+      <img class="hero-logo logo-light" src="{{ static_url('nvidia-logo.png') }}" alt="NVIDIA" width="200" height="69">
+      <img class="hero-logo logo-dark" src="{{ static_url('nvidia-logo-dark.png') }}" alt="NVIDIA" width="200" height="69">
+      <h1>Talk to Your Documents</h1>
+      <p class="subtitle">Host a model on your own GPU, then let it read your documents</p>
+    </div>
+
+    {% for number, course in enumerate(courses, start=1) %}
+    <section class="course">
+      <p class="eyebrow">{{ len(course.lessons) }} lessons · about {{ course.minutes }} minutes</p>
+      <h2>{{ course.title }}</h2>
+      {% if course.summary %}<p>{{ course.summary }}</p>{% end %}
+      <div class="course-progress" data-lessons="{{ json_encode([[item.slug, [check.id for check in item.checks]] for item in course.lessons]) }}">
+        <div class="course-bar" role="progressbar" aria-label="Your progress in {{ course.title }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="course-bar-fill"></span></div>
+        <span class="course-percent">0% complete</span>
+      </div>
+      <ol class="course-lessons">
+        {% for lesson in course.lessons %}
+        <li>
+          <a href="/learn/{{ lesson.slug }}">{{ lesson.title }}</a>
+          {% if lesson.minutes %}<span class="minutes">{{ lesson.minutes }} min</span>{% end %}
+        </li>
+        {% end %}
+      </ol>
+      <div class="course-actions">
+        <a class="btn btn-start" href="/learn/{{ course.lessons[0].slug }}">Start</a>
+        {# Pressing Reset progress swaps it for a question with two answers. app.js does the rest. #}
+        <div class="course-reset">
+          <button type="button" class="btn btn-reset" aria-disabled="true">Reset progress</button>
+          <span class="course-reset-ask" role="group" aria-labelledby="reset-ask-{{ number }}" hidden>
+            <span class="course-reset-text" id="reset-ask-{{ number }}">Clear your progress in this course? Nothing on the machine is changed.</span>
+            <button type="button" class="btn btn-reset-yes">Yes, reset</button>
+            <button type="button" class="btn btn-reset-no">Cancel</button>
+          </span>
+        </div>
+      </div>
+    </section>
+    {% end %}
+  </main>
+  <div id="announce" class="announce" role="status"></div>
+  <script src="{{ static_url('app.js') }}"></script>
+</body>
+</html>

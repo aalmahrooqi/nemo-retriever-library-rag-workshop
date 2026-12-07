@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: Copyright (c) 2024-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+#
+# Startup file for the lab shell in the page (see web/server.py).
+# The server sets NIM_IMAGE and NIM_PROFILE from lab/lab_config.py, puts
+# ~/.local/bin on PATH, and removes API keys from the environment.
+
+PS1='\[\e[1;32m\]lab\[\e[0m\]:\[\e[1;34m\]\W\[\e[0m\]\$ '
+
+printf '\e[1;32mLab shell\e[0m\n'
+printf '  Lesson cells run on their own. Use this shell for the steps that say "Run in shell", or for your own commands.\n\n'

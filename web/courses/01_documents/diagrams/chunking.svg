@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" width="760" height="220">
+  <defs>
+    <marker id="chunking-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="d-head" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+
+  <!-- A page of the GDP note, drawn as a sketch: a title, lines of text and Table 2 -->
+  <rect class="d-box-plain" x="14" y="12" width="130" height="196" rx="4"/>
+  <rect class="d-fill-mid" x="28" y="28" width="76" height="5"/>
+  <rect class="d-fill-mid" x="28" y="46" width="102" height="2"/>
+  <rect class="d-fill-mid" x="28" y="53" width="102" height="2"/>
+  <rect class="d-fill-mid" x="28" y="60" width="64" height="2"/>
+  <rect class="d-fill-mid" x="28" y="73" width="102" height="2"/>
+  <rect class="d-fill-mid" x="28" y="80" width="82" height="2"/>
+  <text class="d-sub" x="28" y="116">Table 2</text>
+  <rect class="d-fill-dim" x="28" y="126" width="102" height="10"/>
+  <rect class="d-line" x="28" y="126" width="102" height="50"/>
+  <path class="d-line" d="M28 136 H130 M28 146 H130 M28 156 H130 M28 166 H130 M53.5 126 V176 M79 126 V176 M104.5 126 V176"/>
+  <rect class="d-fill-mid" x="28" y="186" width="102" height="2"/>
+  <rect class="d-fill-mid" x="28" y="193" width="70" height="2"/>
+
+  <!-- One chunk for the page's text, one for the table -->
+  <path class="d-line" d="M144 50 H174" marker-end="url(#chunking-arrow)"/>
+  <path class="d-line" d="M144 170 H174" marker-end="url(#chunking-arrow)"/>
+
+  <rect class="d-box" x="176" y="12" width="150" height="76" rx="8"/>
+  <rect class="d-fill-mid" x="190" y="39" width="22" height="3"/>
+  <rect class="d-fill-mid" x="190" y="46" width="22" height="3"/>
+  <rect class="d-fill-mid" x="190" y="53" width="22" height="3"/>
+  <rect class="d-fill-mid" x="190" y="60" width="14" height="3"/>
+  <text class="d-title" x="224" y="46">Text chunk</text>
+  <text class="d-sub" x="224" y="65">the page's text</text>
+
+  <rect class="d-box" x="176" y="132" width="150" height="76" rx="8"/>
+  <rect class="d-fill-dim" x="190" y="159" width="22" height="7"/>
+  <rect class="d-line" x="190" y="159" width="22" height="22"/>
+  <path class="d-line" d="M190 166 H212 M190 173.5 H212 M201 159 V181"/>
+  <text class="d-title" x="224" y="166">Table chunk</text>
+  <text class="d-sub" x="224" y="185">Table 2</text>
+
+  <!-- Each chunk goes through the embedding model -->
+  <path class="d-line" d="M326 50 H356" marker-end="url(#chunking-arrow)"/>
+  <path class="d-line" d="M326 170 H356" marker-end="url(#chunking-arrow)"/>
+
+  <rect class="d-box" x="358" y="12" width="176" height="196" rx="8"/>
+  <text class="d-title" x="446" y="95" text-anchor="middle">Embedding model</text>
+  <text class="d-mono" x="446" y="117" text-anchor="middle">nemotron-3.5-embed-1b</text>
+  <text class="d-sub" x="446" y="137" text-anchor="middle">on build.nvidia.com</text>
+
+  <path class="d-line" d="M534 50 H564" marker-end="url(#chunking-arrow)"/>
+  <path class="d-line" d="M534 170 H564" marker-end="url(#chunking-arrow)"/>
+
+  <!-- The store keeps each chunk in one row with its vector -->
+  <rect class="d-box-accent" x="566" y="12" width="180" height="196" rx="8"/>
+
+  <rect class="d-box-plain" x="576" y="24" width="160" height="52" rx="8"/>
+  <rect class="d-fill-mid" x="592" y="39" width="22" height="3"/>
+  <rect class="d-fill-mid" x="592" y="46" width="22" height="3"/>
+  <rect class="d-fill-mid" x="592" y="53" width="22" height="3"/>
+  <rect class="d-fill-mid" x="592" y="60" width="14" height="3"/>
+  <rect class="d-fill-mid" x="626" y="35" width="11" height="11"/><rect class="d-fill-dim" x="639" y="35" width="11" height="11"/><rect class="d-fill-mid" x="652" y="35" width="11" height="11"/><rect class="d-fill-mid" x="665" y="35" width="11" height="11"/><rect class="d-fill-dim" x="678" y="35" width="11" height="11"/><rect class="d-fill-mid" x="691" y="35" width="11" height="11"/>
+  <circle class="d-fill-mid" cx="709" cy="40.5" r="1.3"/><circle class="d-fill-mid" cx="714" cy="40.5" r="1.3"/><circle class="d-fill-mid" cx="719" cy="40.5" r="1.3"/>
+  <text class="d-sub" x="626" y="64">2048 numbers</text>
+
+  <text class="d-title" x="656" y="107" text-anchor="middle">LanceDB</text>
+  <text class="d-sub" x="656" y="126" text-anchor="middle">chunk and vector together</text>
+
+  <rect class="d-box-plain" x="576" y="144" width="160" height="52" rx="8"/>
+  <rect class="d-fill-dim" x="592" y="159" width="22" height="7"/>
+  <rect class="d-line" x="592" y="159" width="22" height="22"/>
+  <path class="d-line" d="M592 166 H614 M592 173.5 H614 M603 159 V181"/>
+  <rect class="d-fill-dim" x="626" y="155" width="11" height="11"/><rect class="d-fill-mid" x="639" y="155" width="11" height="11"/><rect class="d-fill-mid" x="652" y="155" width="11" height="11"/><rect class="d-fill-dim" x="665" y="155" width="11" height="11"/><rect class="d-fill-mid" x="678" y="155" width="11" height="11"/><rect class="d-fill-dim" x="691" y="155" width="11" height="11"/>
+  <circle class="d-fill-mid" cx="709" cy="160.5" r="1.3"/><circle class="d-fill-mid" cx="714" cy="160.5" r="1.3"/><circle class="d-fill-mid" cx="719" cy="160.5" r="1.3"/>
+  <text class="d-sub" x="626" y="184">2048 numbers</text>
+</svg>
