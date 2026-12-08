@@ -5,22 +5,26 @@
 
   <!-- The four stages, left to right. -->
   <rect class="d-box" x="10" y="10" width="155" height="70" rx="8"/>
-  <text class="d-title" x="87.5" y="40" text-anchor="middle">Download weights</text>
-  <text class="d-sub" x="87.5" y="60" text-anchor="middle">21 GB, first start only</text>
+  <g class="d-icon" transform="translate(79.5 16) scale(0.67)"><path d="M12 3v11 M7 10l5 5 5-5 M4.5 20h15"/></g>
+  <text class="d-title" x="87.5" y="46" text-anchor="middle">Download weights</text>
+  <text class="d-sub" x="87.5" y="65" text-anchor="middle">21 GB, first start only</text>
   <path class="d-line" d="M165 45 H203" marker-end="url(#nim-startup-arrow)"/>
 
   <rect class="d-box" x="205" y="10" width="155" height="70" rx="8"/>
-  <text class="d-title" x="282.5" y="40" text-anchor="middle">Load weights</text>
-  <text class="d-sub" x="282.5" y="60" text-anchor="middle">into GPU memory</text>
+  <g class="d-icon" transform="translate(274.5 16) scale(0.67)"><rect x="6" y="6" width="12" height="12" rx="1.5"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2.5V6 M15 2.5V6 M9 18v3.5 M15 18v3.5 M2.5 9H6 M2.5 15H6 M18 9h3.5 M18 15h3.5"/></g>
+  <text class="d-title" x="282.5" y="46" text-anchor="middle">Load weights</text>
+  <text class="d-sub" x="282.5" y="65" text-anchor="middle">into GPU memory</text>
   <path class="d-line" d="M360 45 H398" marker-end="url(#nim-startup-arrow)"/>
 
   <rect class="d-box" x="400" y="10" width="155" height="70" rx="8"/>
-  <text class="d-title" x="477.5" y="50" text-anchor="middle">Warm up</text>
+  <g class="d-icon" transform="translate(469.5 16) scale(0.67)"><path d="M12 22a6 6 0 0 0 6-6c0-2.8-1.6-4.4-3-5.9.2 1.8-.5 2.9-1.5 2.9-1.7 0-3.4-1.8-3.4-4.5C7 10.5 6 13 6 16a6 6 0 0 0 6 6z"/></g>
+  <text class="d-title" x="477.5" y="52" text-anchor="middle">Warm up</text>
   <path class="d-line" d="M555 45 H593" marker-end="url(#nim-startup-arrow)"/>
 
   <rect class="d-box-accent" x="595" y="10" width="155" height="70" rx="8"/>
-  <text class="d-title" x="672.5" y="40" text-anchor="middle">Ready</text>
-  <text class="d-sub" x="672.5" y="60" text-anchor="middle">waiting for requests</text>
+  <g class="d-icon-accent" transform="translate(664.5 16) scale(0.67)"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.4 2.5 2.5 5.1-5.6"/></g>
+  <text class="d-title" x="672.5" y="46" text-anchor="middle">Ready</text>
+  <text class="d-sub" x="672.5" y="65" text-anchor="middle">waiting for requests</text>
 
   <!-- How long it takes: a first start runs all three stages, later starts skip the download. -->
   <path class="d-line" d="M10 100 V112 M10 106 H200 M365 106 H555 M555 100 V112"/>

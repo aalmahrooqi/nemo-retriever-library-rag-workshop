@@ -59,6 +59,13 @@
   /* The shadow under a document figure, at rest and lifted on hover. */
   --doc-shadow: 0 1px 2px rgba(22, 32, 26, 0.07), 0 10px 28px rgba(22, 32, 26, 0.09);
   --doc-shadow-raised: 0 2px 4px rgba(22, 32, 26, 0.09), 0 16px 38px rgba(22, 32, 26, 0.14);
+  /* The two shades a diagram box blends between, light on top; the accent box's pair;
+     and a zone's quiet tint. */
+  --d-box-hi: #fafcfa;
+  --d-box-lo: #eef1ee;
+  --d-accent-hi: rgba(118, 185, 0, 0.22);
+  --d-accent-lo: rgba(118, 185, 0, 0.08);
+  --d-zone: rgba(22, 32, 26, 0.035);
   color-scheme: light;
 }
 
@@ -85,6 +92,11 @@
     --code-focus: var(--accent-strong);
     --doc-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 30px rgba(0, 0, 0, 0.45);
     --doc-shadow-raised: 0 2px 4px rgba(0, 0, 0, 0.45), 0 18px 44px rgba(0, 0, 0, 0.55);
+    --d-box-hi: #242c26;
+    --d-box-lo: #181e1a;
+    --d-accent-hi: rgba(143, 212, 0, 0.22);
+    --d-accent-lo: rgba(143, 212, 0, 0.07);
+    --d-zone: rgba(228, 235, 229, 0.05);
   }
 }
 
@@ -109,6 +121,11 @@
   --code-focus: var(--accent-strong);
   --doc-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 30px rgba(0, 0, 0, 0.45);
   --doc-shadow-raised: 0 2px 4px rgba(0, 0, 0, 0.45), 0 18px 44px rgba(0, 0, 0, 0.55);
+  --d-box-hi: #242c26;
+  --d-box-lo: #181e1a;
+  --d-accent-hi: rgba(143, 212, 0, 0.22);
+  --d-accent-lo: rgba(143, 212, 0, 0.07);
+  --d-zone: rgba(228, 235, 229, 0.05);
 }
 
 * { box-sizing: border-box; }
@@ -870,19 +887,29 @@ img.logo-dark { display: none; }
 .diagram .d-mono { font: 12px ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
 .diagram .d-accent-text { fill: var(--accent-text); font-weight: 700; }
 
-/* Boxes. */
-.d-box { fill: var(--panel); stroke: var(--line); stroke-width: 1.5; }
-.d-box-plain { fill: var(--bg); stroke: var(--line); stroke-width: 1.5; }
-/* The piece the learner runs or builds: a green outline and a light green tint. */
-.d-box-accent { fill: rgba(118, 185, 0, 0.12); stroke: var(--accent-strong); stroke-width: 2; }
-/* A boundary around several boxes, such as one machine or one service. */
-.d-zone { fill: none; stroke: var(--fg-dim); stroke-width: 1.5; stroke-dasharray: 6 5; }
+/* The shared gradients' stops take their colours from the theme variables. The defs
+   themselves sit in lesson.html and take up no room. */
+.d-defs { position: absolute; overflow: hidden; }
+.dstop-box-hi { stop-color: var(--d-box-hi); }
+.dstop-box-lo { stop-color: var(--d-box-lo); }
+.dstop-accent-hi { stop-color: var(--d-accent-hi); }
+.dstop-accent-lo { stop-color: var(--d-accent-lo); }
+
+/* Boxes. Each shades a little lighter at the top, as a card would under light, and casts
+   a soft shadow so it sits on its zone rather than in it. */
+.d-box { fill: url(#dgrad-box); stroke: var(--line); stroke-width: 1.5; rx: 10px; filter: drop-shadow(0 1px 2px rgba(18, 26, 21, 0.14)); }
+.d-box-plain { fill: var(--bg); stroke: var(--line); stroke-width: 1.5; rx: 6px; }
+/* The piece the learner runs or builds: a green shade and outline. */
+.d-box-accent { fill: url(#dgrad-accent); stroke: var(--accent-strong); stroke-width: 2; rx: 10px; filter: drop-shadow(0 1px 3px rgba(90, 143, 0, 0.22)); }
+/* A boundary around several boxes, such as one machine or one service: a quiet tint
+   inside a hairline. */
+.d-zone { fill: var(--d-zone); stroke: var(--line); stroke-width: 1.5; rx: 14px; }
 /* A strip behind a command or a file name. */
-.d-chip { fill: var(--code-bg); stroke: none; }
+.d-chip { fill: var(--code-bg); stroke: var(--line); stroke-width: 1; rx: 5px; }
 
 /* Lines and arrows. An arrowhead is a <path> inside a <marker>. */
-.d-line { fill: none; stroke: var(--fg-dim); stroke-width: 1.5; }
-.d-line-accent { fill: none; stroke: var(--accent-strong); stroke-width: 2; }
+.d-line { fill: none; stroke: var(--fg-dim); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.d-line-accent { fill: none; stroke: var(--accent-strong); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .d-dash { stroke-dasharray: 4 4; }
 .d-head { fill: var(--fg-dim); stroke: none; }
 .d-head-accent { fill: var(--accent-strong); stroke: none; }
@@ -891,6 +918,12 @@ img.logo-dark { display: none; }
 .d-fill-dim { fill: var(--line); stroke: none; }
 .d-fill-mid { fill: var(--fg-dim); stroke: none; }
 .d-fill-accent { fill: var(--accent-strong); stroke: none; }
+
+/* Line-drawn icons inside the boxes, quiet like the small text: a page, a terminal, a
+   store. Dots in them use d-icon-fill. On a green box the icon goes green too. */
+.d-icon { fill: none; stroke: var(--fg-dim); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.d-icon-accent { fill: none; stroke: var(--accent-strong); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.d-icon-fill { fill: var(--fg-dim); stroke: none; }
 
 /* ---- documents: the top of one page of a PDF in a lesson, and the viewer it opens ---- */
 /* The site draws each page as a picture. A page is white paper in light and dark mode alike,
@@ -918,6 +951,19 @@ img.logo-dark { display: none; }
   transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
 }
 .doc-open img { display: block; width: 100%; height: auto; border: 0; border-radius: 0; }
+/* The top corner of the page is turned down, as one of a stack would be: above the fold
+   line the page behind shows through, below it the turned-back underside and its shade. */
+.doc-open::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  width: 30px;
+  height: 30px;
+  border-top-right-radius: 8px;
+  background: linear-gradient(225deg, var(--bg) 0 47%, rgba(22, 32, 26, 0.16) 50%, #eef1ee 56%, #e3e8e3 100%);
+}
 /* The page goes on below the box, so its last lines fade out instead of being cut through.
    The fade ends where the name strip begins. */
 .doc-open::after {

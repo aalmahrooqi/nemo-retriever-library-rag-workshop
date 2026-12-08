@@ -10,6 +10,19 @@
 </head>
 <body data-lesson="{{ lesson.slug }}" data-kernel="{{ lesson.kernel }}" class="no-shell{% if lesson.shell %} has-terminal{% end %}">
   <a class="skip" href="#lesson-title">Skip to lesson</a>
+  {# Shared paint for the diagrams: .d-box shades light to panel from top to bottom, and the
+     accent box shades green. The stops' colours come from classes in style.css, so the
+     shades follow the theme. #}
+  <svg class="d-defs" width="0" height="0" aria-hidden="true">
+    <defs>
+      <linearGradient id="dgrad-box" x1="0" y1="0" x2="0" y2="1">
+        <stop class="dstop-box-hi" offset="0"/><stop class="dstop-box-lo" offset="1"/>
+      </linearGradient>
+      <linearGradient id="dgrad-accent" x1="0" y1="0" x2="0" y2="1">
+        <stop class="dstop-accent-hi" offset="0"/><stop class="dstop-accent-lo" offset="1"/>
+      </linearGradient>
+    </defs>
+  </svg>
   <header class="topbar">
     <a class="brand" href="/"><img class="brand-logo logo-light" src="{{ static_url('nvidia-logo.png') }}" alt="NVIDIA" width="99" height="34"><img class="brand-logo logo-dark" src="{{ static_url('nvidia-logo-dark.png') }}" alt="NVIDIA" width="99" height="34"><span>Talk to Your Documents</span></a>
     <nav class="steps" aria-label="Lesson order">

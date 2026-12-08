@@ -4,10 +4,12 @@
   </defs>
 
   <!-- What goes in: the documents at step 1, the question at step 3 -->
+  <g class="d-icon" transform="translate(64 17) scale(0.5)"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M9.5 12h5 M9.5 16h5"/></g>
   <rect class="d-box-plain" x="79" y="10" width="90" height="28" rx="8"/>
   <text x="124" y="29" text-anchor="middle">Your PDFs</text>
   <path class="d-line" d="M124 38 V62" marker-end="url(#the-plan-arrow)"/>
 
+  <g class="d-icon" transform="translate(564 17) scale(0.5)"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 1 1 3.7 2.2c-.8.4-1.3.9-1.3 1.9"/><circle class="d-icon-fill" cx="12" cy="16.8" r="1.1"/></g>
   <rect class="d-box-plain" x="580" y="10" width="112" height="28" rx="8"/>
   <text x="636" y="29" text-anchor="middle">Your question</text>
   <path class="d-line" d="M636 38 V62" marker-end="url(#the-plan-arrow)"/>
@@ -16,8 +18,9 @@
   <rect class="d-box" x="24" y="64" width="200" height="76" rx="8"/>
   <circle class="d-box-plain" cx="46" cy="64" r="11"/>
   <text class="d-title" x="46" y="69" text-anchor="middle">1</text>
-  <text class="d-title" x="124" y="96" text-anchor="middle">Read the documents</text>
-  <text class="d-sub" x="124" y="116" text-anchor="middle">into text and tables</text>
+  <g class="d-icon" transform="translate(115 70) scale(0.75)"><path d="M7 3h7l4 4v14H7z M14 3v4h4 M9.5 12h5 M9.5 16h5"/></g>
+  <text class="d-title" x="124" y="103" text-anchor="middle">Read the documents</text>
+  <text class="d-sub" x="124" y="122" text-anchor="middle">into text and tables</text>
 
   <path class="d-line" d="M224 102 H278" marker-end="url(#the-plan-arrow)"/>
 
@@ -25,8 +28,9 @@
   <rect class="d-box" x="280" y="64" width="200" height="76" rx="8"/>
   <circle class="d-box-plain" cx="302" cy="64" r="11"/>
   <text class="d-title" x="302" y="69" text-anchor="middle">2</text>
-  <text class="d-title" x="380" y="96" text-anchor="middle">Make them searchable</text>
-  <text class="d-sub" x="380" y="116" text-anchor="middle">as vectors in a store</text>
+  <g class="d-icon" transform="translate(371 70) scale(0.75)"><path d="M4 4v16h16"/><circle class="d-icon-fill" cx="10" cy="9" r="1.6"/><circle class="d-icon-fill" cx="15" cy="7.5" r="1.6"/><circle class="d-icon-fill" cx="12.5" cy="13" r="1.6"/><circle class="d-icon-fill" cx="17.5" cy="15.5" r="1.6"/><circle class="d-icon-fill" cx="9" cy="16.5" r="1.6"/></g>
+  <text class="d-title" x="380" y="103" text-anchor="middle">Make them searchable</text>
+  <text class="d-sub" x="380" y="122" text-anchor="middle">as vectors in a store</text>
 
   <path class="d-line" d="M480 102 H534" marker-end="url(#the-plan-arrow)"/>
 
@@ -34,11 +38,13 @@
   <rect class="d-box" x="536" y="64" width="200" height="76" rx="8"/>
   <circle class="d-box-plain" cx="558" cy="64" r="11"/>
   <text class="d-title" x="558" y="69" text-anchor="middle">3</text>
-  <text class="d-title" x="636" y="96" text-anchor="middle">Hand the model</text>
-  <text class="d-sub" x="636" y="116" text-anchor="middle">what the search finds</text>
+  <g class="d-icon" transform="translate(627 70) scale(0.75)"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></g>
+  <text class="d-title" x="636" y="103" text-anchor="middle">Hand the model</text>
+  <text class="d-sub" x="636" y="122" text-anchor="middle">what the search finds</text>
 
   <!-- What comes out -->
   <path class="d-line" d="M636 140 V166" marker-end="url(#the-plan-arrow)"/>
   <rect class="d-box-accent" x="536" y="168" width="200" height="30" rx="8"/>
   <text x="636" y="188" text-anchor="middle">An answer from your PDFs</text>
+  <g class="d-icon-accent" transform="translate(720 176) scale(0.58)"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9-1.9 5.1-1.9-5.1-5.1-1.9 5.1-1.9z"/></g>
 </svg>
