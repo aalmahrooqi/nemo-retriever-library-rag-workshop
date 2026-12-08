@@ -56,6 +56,9 @@
   --code-line: #c5ccd2;
   /* The outline and the caret of the code cell being typed in. */
   --code-focus: var(--accent-text);
+  /* The shadow under a document figure, at rest and lifted on hover. */
+  --doc-shadow: 0 1px 2px rgba(22, 32, 26, 0.07), 0 10px 28px rgba(22, 32, 26, 0.09);
+  --doc-shadow-raised: 0 2px 4px rgba(22, 32, 26, 0.09), 0 16px 38px rgba(22, 32, 26, 0.14);
   color-scheme: light;
 }
 
@@ -80,6 +83,8 @@
     --code-dim: #8b978f;
     --code-line: #2a342e;
     --code-focus: var(--accent-strong);
+    --doc-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 30px rgba(0, 0, 0, 0.45);
+    --doc-shadow-raised: 0 2px 4px rgba(0, 0, 0, 0.45), 0 18px 44px rgba(0, 0, 0, 0.55);
   }
 }
 
@@ -102,6 +107,8 @@
   --code-dim: #8b978f;
   --code-line: #2a342e;
   --code-focus: var(--accent-strong);
+  --doc-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 30px rgba(0, 0, 0, 0.45);
+  --doc-shadow-raised: 0 2px 4px rgba(0, 0, 0, 0.45), 0 18px 44px rgba(0, 0, 0, 0.55);
 }
 
 * { box-sizing: border-box; }
@@ -584,10 +591,13 @@ html:has(body.terminal-open) { scroll-padding-bottom: calc(var(--terminal-bar) +
 .image-link { cursor: zoom-in; }
 .image-link:focus-visible { outline: none; }
 .image-link:focus-visible img { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+/* Every kind of figure shares the one caption look. */
+:is(.lesson-figure, .diagram, .document) { text-align: center; }
+:is(.lesson-figure, .diagram, .document) figcaption { color: var(--fg-dim); font-size: 14px; }
 /* An image with a title, alone in its paragraph: the title is its caption. */
-.lesson-figure { margin: 22px 0 26px; text-align: center; }
+.lesson-figure { margin: 22px 0 26px; }
 .lesson-figure img { display: block; margin: 0 auto; }
-.lesson-figure figcaption { margin-top: 6px; color: var(--fg-dim); font-size: 14px; }
+.lesson-figure figcaption { margin-top: 6px; }
 
 details.solution { margin: 14px 0; }
 details.solution summary { cursor: pointer; color: var(--accent-text); font-size: 14px; }
@@ -833,9 +843,16 @@ img.logo-dark { display: none; }
 /* ---- diagrams: SVG files from a course's diagrams/ folder, drawn into the page ---- */
 /* A diagram file carries shapes and words only. Every colour comes from the classes below,
    so a diagram follows light and dark mode like the rest of the page. */
-.diagram { margin: 24px 0 28px; text-align: center; }
+/* A diagram sits in a frame, as a figure does, with its caption under a hairline. */
+.diagram {
+  margin: 24px 0 28px;
+  padding: 22px 24px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+}
 .diagram svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
-.diagram figcaption { margin-top: 8px; color: var(--fg-dim); font-size: 14px; }
+.diagram figcaption { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); }
 /* On a narrow screen a diagram keeps its size and scrolls sideways inside its own box,
    so its words stay readable. The page itself never scrolls sideways. */
 @media (max-width: 700px) {
@@ -878,10 +895,11 @@ img.logo-dark { display: none; }
 /* ---- documents: the top of one page of a PDF in a lesson, and the viewer it opens ---- */
 /* The site draws each page as a picture. A page is white paper in light and dark mode alike,
    so what sits on the paper keeps light-mode colours in both. */
-.document { margin: 22px 0 26px; text-align: center; }
-.document figcaption { margin-top: 6px; color: var(--fg-dim); font-size: 14px; }
+.document { margin: 22px 0 26px; }
+.document figcaption { margin-top: 8px; }
 /* The picture is a link to the PDF, and a button that opens the viewer where the viewer
-   works. Its box has one shape whatever the page's: about the top half of an upright page. */
+   works. Its box has one shape whatever the page's: about the top half of an upright page.
+   A soft shadow and a small lift on hover make it read as a piece of paper. */
 .doc-open {
   position: relative;
   display: block;
@@ -896,33 +914,61 @@ img.logo-dark { display: none; }
   text-align: left;
   text-decoration: none;
   cursor: zoom-in;
+  box-shadow: var(--doc-shadow);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
 }
 .doc-open img { display: block; width: 100%; height: auto; border: 0; border-radius: 0; }
-/* The page goes on below the box, so its last lines fade out instead of being cut through. */
+/* The page goes on below the box, so its last lines fade out instead of being cut through.
+   The fade ends where the name strip begins. */
 .doc-open::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 0;
-  height: 10%;
+  bottom: 25px;
+  height: 34px;
   background: linear-gradient(rgba(255, 255, 255, 0), #ffffff);
 }
-.doc-open:hover { border-color: var(--accent); }
+.doc-open:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--doc-shadow-raised); }
 .doc-open:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+/* A strip along the bottom of the box names the document and the page shown. */
+.doc-open-meta {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-top: 1px solid #e2e7e2;
+  background: rgba(246, 248, 246, 0.95);
+  color: #56635a;
+  font-size: 11.5px;
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.doc-open-meta svg { flex: none; }
 /* A small label says the picture opens. It sits in the top corner, over the page's margin. */
 .doc-open-hint {
   position: absolute;
   top: 8px;
   right: 8px;
-  padding: 2px 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
   border: 1px solid #c5ccd2;
-  border-radius: 6px;
-  background: #ffffff;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
   color: #56635a;
   font-size: 12px;
-  line-height: 1.5;
+  line-height: 1.4;
+  box-shadow: 0 1px 3px rgba(22, 32, 26, 0.14);
 }
+.doc-open-hint svg { display: block; }
 .doc-open:hover .doc-open-hint,
 .doc-open:focus-visible .doc-open-hint { border-color: #5a8f00; color: #447000; }
 /* A page the site could not draw: the words that describe it, in a plain box in the page's
@@ -938,6 +984,7 @@ img.logo-dark { display: none; }
   cursor: pointer;
 }
 .doc-open-missing::after { content: none; }
+.doc-open-missing .doc-open-meta { display: none; }
 .doc-open-missing .doc-open-hint {
   position: static;
   flex: none;
@@ -963,19 +1010,21 @@ img.logo-dark { display: none; }
   background: var(--bg);
   color: var(--fg);
   overflow: hidden;
+  box-shadow: 0 18px 60px rgba(8, 12, 10, 0.35);
 }
 .doc-viewer[open] { display: flex; flex-direction: column; }
 .doc-viewer::backdrop { background: rgba(8, 12, 10, 0.6); }
 
-/* The file's name on the left, the page controls in the middle, the way out on the right. */
+/* The file's name on the left, the page controls in the middle, the zoom beside them,
+   the way out on the right. */
 .doc-viewer-bar {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  grid-template-areas: "name pager actions";
+  grid-template-columns: minmax(0, 1fr) auto auto minmax(0, 1fr);
+  grid-template-areas: "name pager zoom actions";
   align-items: center;
   /* Above the page under it, which would otherwise cover the bar's lit edge. */
   position: relative;
-  gap: 8px 16px;
+  gap: 8px 14px;
   padding: 9px 14px;
   border-bottom: 1px solid var(--line);
   background: var(--panel);
@@ -983,20 +1032,41 @@ img.logo-dark { display: none; }
 }
 .doc-viewer-name { grid-area: name; font-weight: 700; overflow-wrap: anywhere; }
 .doc-viewer-pager { grid-area: pager; display: flex; align-items: center; gap: 8px; }
-.doc-viewer-actions { grid-area: actions; display: flex; align-items: center; justify-content: flex-end; gap: 14px; white-space: nowrap; }
+.doc-viewer-zoom { grid-area: zoom; display: inline-flex; align-items: center; gap: 4px; }
+.doc-viewer-actions { grid-area: actions; display: flex; align-items: center; justify-content: flex-end; gap: 12px; white-space: nowrap; }
 /* Room for "Page 34 of 34", so the buttons stay where they are from page to page. */
 .doc-viewer-count {
-  min-width: 7.5em;
   color: var(--fg-dim);
   font-size: 13px;
   font-variant-numeric: tabular-nums;
   text-align: center;
   white-space: nowrap;
 }
+/* The page number is a field: type one and press Enter to go to it. */
+.doc-viewer-goto {
+  width: 2.6em;
+  margin: 0 3px;
+  padding: 1px 4px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.doc-viewer-goto:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 1px; }
 .doc-viewer-bar .btn { white-space: nowrap; }
 /* Dimmed because there is no page that way, not because it is working. */
 .doc-viewer-pager .btn[aria-disabled="true"] { cursor: default; }
 .doc-viewer-pager .btn[aria-disabled="true"]:hover { border-color: var(--line); }
+
+/* The zoom controls: minus, the current level (a press fits the page), plus. */
+.doc-viewer-zoom .btn { min-width: 28px; padding: 2px 7px; }
+.doc-viewer-zoom .btn[aria-disabled="true"] { cursor: default; }
+.doc-viewer-zoom .btn[aria-disabled="true"]:hover { border-color: var(--line); }
+.doc-viewer-zoom-level { min-width: 3.8em; font-size: 12px; font-variant-numeric: tabular-nums; }
 
 /* The page scrolls in its own box, and does not pull the lesson behind it along. */
 .doc-viewer-sheet {
@@ -1019,17 +1089,50 @@ img.logo-dark { display: none; }
 @media (forced-colors: active) {
   .doc-viewer-sheet:focus-visible { outline: 2px solid Highlight; outline-offset: -2px; }
 }
-.doc-viewer-page { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: #ffffff; }
+.doc-viewer-page {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(8, 12, 10, 0.16);
+}
 .doc-viewer-page[hidden] { display: none; }
 /* The page before stays on screen, dimmed, while the next one is on its way. */
 .doc-viewer-page.is-loading { opacity: 0.4; }
 .doc-viewer-note { margin: 24px 0; color: var(--fg-dim); font-size: 14px; text-align: center; }
 
-/* On a narrow screen the bar is two rows: the name and the way out, then the page controls
-   from edge to edge. */
+/* A page the site is still drawing, marked by a ring that turns in the middle of the
+   dialog. The dialog is already positioned, so the ring sits over the page's box. */
+.doc-viewer-spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 34px;
+  height: 34px;
+  margin: -17px;
+  border: 3px solid var(--line);
+  border-top-color: var(--accent-strong);
+  border-radius: 50%;
+  animation: doc-viewer-spin 0.8s linear infinite;
+}
+.doc-viewer-spinner[hidden] { display: none; }
+@keyframes doc-viewer-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .doc-viewer-spinner { animation-duration: 1.6s; }
+}
+
+/* On a narrow screen the bar is three rows: the name and the way out, then the page
+   controls from edge to edge, then the zoom in the middle. */
 @media (max-width: 740px) {
   .doc-viewer { width: calc(100vw - 16px); height: calc(100vh - 16px); height: calc(100dvh - 16px); }
-  .doc-viewer-bar { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name actions" "pager pager"; }
+  .doc-viewer-bar { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name actions" "pager pager" "zoom zoom"; padding: 9px 10px; }
+  /* Room is short now, so a long file name is cut with an ellipsis rather than wrapped. */
+  .doc-viewer-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* "Previous page" fits; "Previous" is enough. */
+  .doc-viewer-wide { display: none; }
   .doc-viewer-pager { justify-content: space-between; }
+  .doc-viewer-zoom { justify-content: center; }
   .doc-viewer-sheet { padding: 8px; }
 }

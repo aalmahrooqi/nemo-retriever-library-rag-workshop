@@ -98,13 +98,18 @@
 
   if (viewer && typeof viewer.showModal === "function" && docLinks.length) {
     const title = document.getElementById("doc-viewer-name");
-    const count = document.getElementById("doc-viewer-count");
     const previous = document.getElementById("doc-viewer-previous");
     const next = document.getElementById("doc-viewer-next");
     const pdfLink = document.getElementById("doc-viewer-pdf");
     const sheet = document.getElementById("doc-viewer-sheet");
     const picture = document.getElementById("doc-viewer-page");
     const note = document.getElementById("doc-viewer-note");
+    const goto = document.getElementById("doc-viewer-goto");
+    const total = document.getElementById("doc-viewer-total");
+    const spinner = document.getElementById("doc-viewer-spinner");
+    const zoomOut = document.getElementById("doc-viewer-zoom-out");
+    const zoomIn = document.getElementById("doc-viewer-zoom-in");
+    const zoomLevel = document.getElementById("doc-viewer-zoom-level");
 
     // How many pages each document has. A document is in here once the site has answered
     // for it. Until then, and where the site cannot draw pages at all, its links are left
@@ -114,12 +119,32 @@
     let page = 1;
     let opener = null;
 
+    // The page's width as a share of its box. Over 100% it scrolls sideways too.
+    const ZOOM_MIN = 0.5;
+    const ZOOM_MAX = 2.5;
+    const ZOOM_STEP = 0.25;
+    let zoom = 1;
+
+    const applyZoom = () => {
+      const percent = Math.round(zoom * 100);
+      picture.style.width = `${percent}%`;
+      zoomLevel.textContent = `${percent}%`;
+      // At either end a button is dimmed and a press does nothing. It keeps the keyboard.
+      setBusy(zoomOut, zoom <= ZOOM_MIN);
+      setBusy(zoomIn, zoom >= ZOOM_MAX);
+    };
+    const setZoom = (value) => {
+      zoom = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, value));
+      applyZoom();
+    };
+
     const pageUrl = (number) => `/data/${file}/page/${number}.png`;
 
     const show = (number) => {
       const pages = pageCounts.get(file);
       page = Math.min(Math.max(number, 1), pages);
-      count.textContent = `Page ${page} of ${pages}`;
+      goto.value = page;
+      total.textContent = pages;
       // At either end a button is dimmed and a press does nothing. It keeps the keyboard.
       setBusy(previous, page === 1);
       setBusy(next, page === pages);
@@ -127,6 +152,7 @@
       picture.alt = `Page ${page} of ${file}`;
       // The page on screen stays there, dimmed, until this one has loaded.
       picture.classList.add("is-loading");
+      spinner.hidden = false;
       picture.src = pageUrl(page);
     };
 
@@ -138,15 +164,18 @@
     picture.addEventListener("load", () => {
       // A page that arrives after the viewer has closed is not shown.
       if (!viewer.open) return;
+      spinner.hidden = true;
       note.hidden = true;
       picture.hidden = false;
       picture.classList.remove("is-loading");
       sheet.scrollTop = 0;
+      sheet.scrollLeft = 0;
       // Fetch the page after this one now, so that Next page has it ready.
       if (page < pageCounts.get(file)) new Image().src = pageUrl(page + 1);
     });
     picture.addEventListener("error", () => {
       if (!viewer.open) return;
+      spinner.hidden = true;
       picture.hidden = true;
       picture.classList.remove("is-loading");
       note.textContent = "This page cannot be shown here, so open the PDF to read it.";
@@ -168,8 +197,10 @@
       opener = link;
       file = link.dataset.doc;
       title.textContent = file;
+      title.title = file;  // the full name stays readable on hover when the bar cuts it
       viewer.showModal();
       document.addEventListener("wheel", onWheel, { passive: false });
+      setZoom(1);  // every document opens fitted to the window
       show(Number(link.dataset.page));
       // The page takes the keyboard: Up, Down, Space and Page Down scroll it at once.
       sheet.focus();
@@ -182,6 +213,7 @@
       // The picture goes, so the next document does not open showing this one.
       picture.hidden = true;
       picture.removeAttribute("src");
+      spinner.hidden = true;
       note.hidden = true;
       if (opener) opener.focus();
       opener = null;
@@ -197,11 +229,49 @@
     next.addEventListener("click", turn(1));
     document.getElementById("doc-viewer-close").addEventListener("click", () => viewer.close());
 
-    // Left and Right turn the page. Escape closes the dialog on its own. The keys that
-    // scroll move the page from anywhere in the viewer: with the keyboard on one of the
-    // bar's controls they would move the lesson behind it instead.
+    // The zoom buttons work like the page buttons: after a mouse press the page takes
+    // the keyboard back, and a press at a limit does nothing.
+    const zoomBy = (by) => (event) => {
+      setZoom(by === null ? 1 : zoom + by);
+      if (event.detail) sheet.focus();
+    };
+    zoomOut.addEventListener("click", zoomBy(-ZOOM_STEP));
+    zoomIn.addEventListener("click", zoomBy(ZOOM_STEP));
+    zoomLevel.addEventListener("click", zoomBy(null));
+
+    // A page number typed into the field goes to that page on Enter. Escape puts the
+    // current page back and leaves the field; it does not close the viewer.
+    const jump = () => {
+      const target = parseInt(goto.value, 10);
+      const pages = pageCounts.get(file);
+      if (Number.isInteger(target) && target >= 1 && target <= pages && target !== page) {
+        show(target);
+      } else {
+        goto.value = page;
+      }
+      sheet.focus();
+    };
+    goto.addEventListener("keydown", (event) => {
+      event.stopPropagation();
+      if (event.key === "Enter") {
+        event.preventDefault();
+        jump();
+      } else if (event.key === "Escape") {
+        event.preventDefault();
+        goto.value = page;
+        sheet.focus();
+      }
+    });
+    goto.addEventListener("change", jump);
+
+    // Left and Right turn the page, + and - zoom it, 0 fits it again. Escape closes the
+    // dialog on its own. The keys that scroll move the page from anywhere in the viewer:
+    // with the keyboard on one of the bar's controls they would move the lesson behind it.
     viewer.addEventListener("keydown", (event) => {
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      // The page-number field keeps its own keys: the goto keydown stopped them first,
+      // and this guard covers any other input ever added to the bar.
+      if (event.target instanceof HTMLInputElement) return;
       // Space scrolls as Page Down does, except on a button, which it presses.
       const onButton = event.target instanceof HTMLButtonElement;
       const key = event.key === " " && !onButton ? "PageDown" : event.key;
@@ -215,6 +285,9 @@
       }[key];
       if (event.key === "ArrowLeft") step(-1);
       else if (event.key === "ArrowRight") step(1);
+      else if (event.key === "+" || event.key === "=") setZoom(zoom + ZOOM_STEP);
+      else if (event.key === "-") setZoom(zoom - ZOOM_STEP);
+      else if (event.key === "0") setZoom(1);
       else if (scroll && event.target !== sheet) sheet.scrollBy(0, scroll);
       else return;
       event.preventDefault();

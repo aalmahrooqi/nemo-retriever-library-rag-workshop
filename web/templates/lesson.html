@@ -76,9 +76,16 @@
     <div class="doc-viewer-bar">
       <span id="doc-viewer-name" class="doc-viewer-name"></span>
       <span class="doc-viewer-pager">
-        <button type="button" id="doc-viewer-previous" class="btn">Previous page</button>
-        <span id="doc-viewer-count" class="doc-viewer-count" role="status"></span>
-        <button type="button" id="doc-viewer-next" class="btn">Next page</button>
+        <button type="button" id="doc-viewer-previous" class="btn">Previous<span class="doc-viewer-wide"> page</span></button>
+        <span id="doc-viewer-count" class="doc-viewer-count" role="status">Page
+          <input id="doc-viewer-goto" class="doc-viewer-goto" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Page number">
+          of <span id="doc-viewer-total"></span></span>
+        <button type="button" id="doc-viewer-next" class="btn">Next<span class="doc-viewer-wide"> page</span></button>
+      </span>
+      <span class="doc-viewer-zoom">
+        <button type="button" id="doc-viewer-zoom-out" class="btn" aria-label="Zoom out" title="Zoom out (−)">−</button>
+        <button type="button" id="doc-viewer-zoom-level" class="btn doc-viewer-zoom-level" title="Fit the page to the window (0)">100%</button>
+        <button type="button" id="doc-viewer-zoom-in" class="btn" aria-label="Zoom in" title="Zoom in (+)">+</button>
       </span>
       <span class="doc-viewer-actions">
         <a id="doc-viewer-pdf" target="_blank" rel="noopener noreferrer">Open the PDF</a>
@@ -91,6 +98,7 @@
       <img id="doc-viewer-page" class="doc-viewer-page" alt="" hidden>
       <p id="doc-viewer-note" class="doc-viewer-note" role="status" hidden></p>
     </div>
+    <div id="doc-viewer-spinner" class="doc-viewer-spinner" aria-hidden="true" hidden></div>
   </dialog>
 
   <p id="cell-keys" hidden>Shift+Enter runs the cell. Tab indents. Press Escape, then Tab, to leave the cell.</p>

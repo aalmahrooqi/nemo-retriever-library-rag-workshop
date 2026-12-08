@@ -271,6 +271,20 @@ def _yaml_mapping(code: str, block: str, allowed: set[str]) -> dict:
 
 _COPY_BUTTON = '<button type="button" class="btn btn-copy">Copy</button>'
 
+# Small icons drawn into a document figure: a page for the name strip, a
+# diagonal arrow for the "Open" hint. currentColor follows the text around them.
+_DOC_ICON = (
+    '<svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" '
+    'stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+    '<path d="M4 1.8h5L11.8 4.6v9.6H4z"/><path d="M9 1.8v2.8h2.8"/>'
+    '<path d="M6 7.4h4M6 9.8h4"/></svg>'
+)
+_EXPAND_ICON = (
+    '<svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" '
+    'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+    '<path d="M9.6 2.4h4v4M13.6 2.4 9.1 6.9M6.4 13.6h-4v-4M2.4 13.6l4.5-4.5"/></svg>'
+)
+
 
 def _code_head(label: str, buttons: str) -> str:
     """The header strip of a code block: its language on the left, actions on the right."""
@@ -488,8 +502,13 @@ class _LessonRenderer(mistune.HTMLRenderer):
             '<figure class="document">'
             f'<a class="doc-open" {_link_attributes(f"{url}#page={page}")}href="{url}#page={page}" '
             f'aria-label="{alt} (opens the document at page {page})">'
-            f'<img src="{url}/page/{page}.png" alt="{alt}">'
-            '<span class="doc-open-hint" aria-hidden="true">Open</span>'
+            f'<img src="{url}/page/{page}.png" alt="{alt}" loading="lazy" decoding="async">'
+            '<span class="doc-open-meta" aria-hidden="true">'
+            f"{_DOC_ICON}{html.escape(name)} &middot; page {page}"
+            "</span>"
+            '<span class="doc-open-hint" aria-hidden="true">'
+            f"{_EXPAND_ICON}Open"
+            "</span>"
             f"</a>{caption}</figure>\n"
         )
 
